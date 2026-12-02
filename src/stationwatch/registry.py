@@ -86,14 +86,25 @@ def load_version(
 ):
     root = Path(root)
 
-    if version is None:
-        versions = sorted(
-            [p.name for p in root.iterdir() if p.is_dir() and p.name.startswith("v")]
+    versions = sorted(
+        [p.name for p in root.iterdir() if p.is_dir() and p.name.startswith("v")]
+    )
+
+    if not versions:
+        raise FileNotFoundError(
+            f"No model versions found in {root}"
         )
 
+    if version is None:
         version = versions[-1]
 
     folder = root / version
+
+    if not folder.exists():
+        raise FileNotFoundError(
+            f"{version} not found in {root}. "
+            f"Available versions: {versions}"
+        )
 
     metadata_path = folder / "metadata.json"
 
@@ -110,7 +121,9 @@ def load_version(
     actual_hash = file_hash(model_path)
 
     if expected_hash != actual_hash:
-        raise ValueError("model hash mismatch")
+        raise ValueError(
+            "model hash mismatch"
+        )
 
     model = joblib.load(model_path)
 
