@@ -1,6 +1,5 @@
 from dataclasses import asdict, dataclass
 
-
 VALID_MODELS = ("logreg", "forest")
 
 

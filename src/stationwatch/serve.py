@@ -5,7 +5,6 @@ import pandas as pd
 
 from stationwatch.registry import load_version
 
-
 MODEL_ROOT = os.getenv(
     "MODEL_ROOT",
     "registry",
