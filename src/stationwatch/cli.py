@@ -60,18 +60,14 @@ def main():
 
         results.append(row)
 
-    Path("reports").mkdir(
-        exist_ok=True
-    )
+    Path("reports").mkdir(exist_ok=True)
 
     pd.DataFrame(results).to_csv(
         "reports/results.csv",
         index=False,
     )
 
-    print(
-        "Saved reports/results.csv"
-    )
+    print("Saved reports/results.csv")
 
 
 if __name__ == "__main__":

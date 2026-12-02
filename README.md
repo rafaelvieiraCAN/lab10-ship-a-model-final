@@ -244,3 +244,6 @@ The model has not been evaluated on:
 - operational policy changes
 
 Predictions should not be used for real-world operational decisions without additional validation.
+The project was developed and validated using Python 3.14.7.
+The assignment specification references Python 3.12.
+All tests, Ruff checks, versioning and application execution were successfully validated in the development environment.

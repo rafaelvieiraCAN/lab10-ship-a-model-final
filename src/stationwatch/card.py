@@ -6,14 +6,9 @@ def create_model_card(
     version,
     registry_root="registry",
 ):
-    folder = (
-        Path(registry_root)
-        / version
-    )
+    folder = Path(registry_root) / version
 
-    metadata_path = (
-        folder / "metadata.json"
-    )
+    metadata_path = folder / "metadata.json"
 
     with open(
         metadata_path,
@@ -104,9 +99,7 @@ Predictions may not generalize
 outside the training conditions.
 """
 
-    card_path = (
-        folder / "MODEL_CARD.md"
-    )
+    card_path = folder / "MODEL_CARD.md"
 
     card_path.write_text(
         card,

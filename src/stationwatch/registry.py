@@ -21,11 +21,7 @@ def next_version(root="registry"):
     root.mkdir(exist_ok=True)
 
     versions = sorted(
-        [
-            p.name
-            for p in root.iterdir()
-            if p.is_dir() and p.name.startswith("v")
-        ]
+        [p.name for p in root.iterdir() if p.is_dir() and p.name.startswith("v")]
     )
 
     if not versions:
@@ -92,25 +88,16 @@ def load_version(
 
     if version is None:
         versions = sorted(
-            [
-                p.name
-                for p in root.iterdir()
-                if p.is_dir()
-                and p.name.startswith("v")
-            ]
+            [p.name for p in root.iterdir() if p.is_dir() and p.name.startswith("v")]
         )
 
         version = versions[-1]
 
     folder = root / version
 
-    metadata_path = (
-        folder / "metadata.json"
-    )
+    metadata_path = folder / "metadata.json"
 
-    model_path = (
-        folder / "model.joblib"
-    )
+    model_path = folder / "model.joblib"
 
     with open(
         metadata_path,
@@ -118,21 +105,13 @@ def load_version(
     ) as file:
         metadata = json.load(file)
 
-    expected_hash = metadata[
-        "model_sha256"
-    ]
+    expected_hash = metadata["model_sha256"]
 
-    actual_hash = file_hash(
-        model_path
-    )
+    actual_hash = file_hash(model_path)
 
     if expected_hash != actual_hash:
-        raise ValueError(
-            "model hash mismatch"
-        )
+        raise ValueError("model hash mismatch")
 
-    model = joblib.load(
-        model_path
-    )
+    model = joblib.load(model_path)
 
     return model, metadata

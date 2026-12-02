@@ -25,6 +25,4 @@ def test_invalid_c():
 )
 def test_invalid_threshold(threshold):
     with pytest.raises(ValueError):
-        Config(
-            warning_threshold=threshold
-        ).validate()
+        Config(warning_threshold=threshold).validate()

@@ -7,13 +7,10 @@ from pathlib import Path
 
 def git_commit():
     try:
-        return (
-            subprocess.check_output(
-                ["git", "rev-parse", "--short", "HEAD"],
-                text=True,
-            )
-            .strip()
-        )
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"],
+            text=True,
+        ).strip()
     except Exception:
         return "unknown"
 
@@ -45,8 +42,6 @@ class RunLog:
             "a",
             encoding="utf-8",
         ) as file:
-            file.write(
-                json.dumps(entry) + "\n"
-            )
+            file.write(json.dumps(entry) + "\n")
 
         return entry

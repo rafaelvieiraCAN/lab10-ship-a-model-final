@@ -47,13 +47,9 @@ def predict(
         ]
     )
 
-    probability = (
-        model.predict_proba(values)[0][1]
-    )
+    probability = model.predict_proba(values)[0][1]
 
-    return (
-        f"{probability:.2%}"
-    )
+    return f"{probability:.2%}"
 
 
 app = gr.Interface(
@@ -66,22 +62,15 @@ app = gr.Interface(
         gr.Number(label="capacity"),
         gr.Number(label="bikes_now"),
         gr.Number(label="event_nearby"),
-        gr.Number(
-            label="minutes_since_restock"
-        ),
+        gr.Number(label="minutes_since_restock"),
     ],
     outputs="text",
     title="StationWatch",
-    description=(
-        "Predict probability that a station "
-        "runs out of bikes next hour."
-    ),
+    description=("Predict probability that a station runs out of bikes next hour."),
 )
 
 
 if __name__ == "__main__":
-    print(
-        f"Loading model {metadata['version']}"
-    )
+    print(f"Loading model {metadata['version']}")
 
     app.launch()

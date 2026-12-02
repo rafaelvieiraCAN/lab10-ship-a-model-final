@@ -15,24 +15,16 @@ class Config:
 
     def validate(self):
         if self.model not in VALID_MODELS:
-            raise ValueError(
-                f"model must be one of {VALID_MODELS}, got {self.model}"
-            )
+            raise ValueError(f"model must be one of {VALID_MODELS}, got {self.model}")
 
         if self.c <= 0:
-            raise ValueError(
-                f"c must be positive, got {self.c}"
-            )
+            raise ValueError(f"c must be positive, got {self.c}")
 
         if self.n_estimators <= 0:
-            raise ValueError(
-                f"n_estimators must be positive, got {self.n_estimators}"
-            )
+            raise ValueError(f"n_estimators must be positive, got {self.n_estimators}")
 
         if not 0 < self.warning_threshold < 1:
-            raise ValueError(
-                "warning_threshold must be between 0 and 1"
-            )
+            raise ValueError("warning_threshold must be between 0 and 1")
 
         return self
 

@@ -71,9 +71,7 @@ def run_baseline(seed=7):
         data_id,
     ) = split_data(seed)
 
-    baseline = DummyClassifier(
-        strategy="most_frequent"
-    )
+    baseline = DummyClassifier(strategy="most_frequent")
 
     baseline.fit(x_train, y_train)
 
