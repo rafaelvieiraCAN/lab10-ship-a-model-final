@@ -1,0 +1,21 @@
+{
+  "version": "v0002",
+  "created": "2026-12-02T11:30:11.863346",
+  "config": {
+    "seed": 7,
+    "model": "forest",
+    "c": 1.0,
+    "n_estimators": 200,
+    "warning_threshold": 0.5,
+    "runs_dir": "runs",
+    "registry_dir": "registry"
+  },
+  "metrics": {
+    "accuracy": 0.8416666666666667,
+    "precision": 0.7105263157894737,
+    "recall": 0.6258278145695364,
+    "f1": 0.6654929577464789
+  },
+  "data_id": "862b8888f0c93086",
+  "model_sha256": "072c0e790c836e8ae8d94c9e95136c966e9efef2b93a3fd78765f49332c48e3d"
+}

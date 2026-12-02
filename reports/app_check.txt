@@ -1,0 +1,34 @@
+APP START
+
+Loading model v0002
+
+Running on local URL:
+http://127.0.0.1:7860
+
+
+VALID PREDICTION
+
+Inputs:
+
+hour = 8
+weekday = 2
+temp_c = 20
+rain_mm = 0
+capacity = 23
+bikes_now = 3
+event_nearby = 1
+minutes_since_restock = 600
+
+Prediction:
+
+94.00%
+
+
+INVALID INPUT MESSAGE
+
+TO BE CAPTURED
+
+
+INVALID VERSION MESSAGE
+
+TO BE CAPTURED
